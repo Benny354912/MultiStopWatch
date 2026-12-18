@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>MSW – MultiStopWatch</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header id="statsBar" class="stats-bar" aria-label="Statistiken" title="3x tippen für Reset">
+      <article class="stat-card">
+        <span class="stat-label">Schnellste</span>
+        <strong id="statFastest" class="stat-value">--.-</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Ø</span>
+        <strong id="statAverage" class="stat-value">--.-</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Laufend</span>
+        <strong id="statRunning" class="stat-value">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Insgesamt</span>
+        <strong id="statTotal" class="stat-value">0</strong>
+      </article>
+    </header>
+
+    <section class="timer-area" aria-label="Timer Liste">
+      <ul id="timerList" class="timer-list"></ul>
+    </section>
+
+    <footer class="controls">
+      <button id="startBtn" class="action start" type="button">Start</button>
+      <button id="stopBtn" class="action stop" type="button">Stop</button>
+    </footer>
+  </main>
+
+  <div id="resetOverlay" class="reset-overlay hidden" aria-hidden="true">
+    <div class="reset-sheet" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <p id="resetTitle" class="reset-title">Alles zurücksetzen?</p>
+      <p class="reset-description">Zum Bestätigen den Regler vollständig nach rechts ziehen.</p>
+      <div id="resetSlider" class="reset-slider" role="slider" aria-label="Reset bestätigen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Zum Zurücksetzen nach rechts schieben" tabindex="0">
+        <div class="reset-slider-fill" aria-hidden="true"></div>
+        <span id="resetSliderLabel" class="reset-slider-label">Zum Zurücksetzen schieben</span>
+        <span class="reset-slider-thumb" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path d="M9 6l6 6-6 6" />
+          </svg>
+        </span>
+      </div>
+      <button id="resetCancelBtn" class="reset-cancel" type="button">Abbrechen</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
